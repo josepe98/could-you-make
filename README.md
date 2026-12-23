@@ -21,7 +21,7 @@ You run one instance of Could You Make and point each of your apps at it. Each a
 - Inline status editing, drag-to-resize columns in table mode (persisted per browser)
 - Activity chart showing tickets opened and closed per week over the last 12 weeks
 - Per-app ticket ID prefixes (e.g. `BLOG-001`, `STORE-014`) so you can reference tickets unambiguously
-- Automated effort estimation: on submission, Sonnet 4.6 drafts a summary and assigns an effort level (Small/Medium/Large/Unknown)
+- Automated effort estimation: on submission, Sonnet 4.6 drafts a summary and assigns an effort level (XS/S/M/L/XL)
 - In-app messaging: reply to submitters directly from the ticket drawer; conversations surface in confirmation and resolution emails
 - Confirmation and status-change emails to submitters via Resend
 
@@ -137,7 +137,8 @@ Endpoints that accept the key (admin-only):
 
 - `GET /api/admin/tickets` (filters: `app`, `type`, `status`, `sort_by`, `sort_dir`)
 - `GET /api/admin/tickets/{id}`
-- `PATCH /api/admin/tickets/{id}` (body: `admin_priority`, `status`, `type`, `title`, `description`, `clarifying_notes`)
+- `PATCH /api/admin/tickets/{id}` (body: `admin_priority`, `level_of_effort`, `status`, `type`, `title`, `description`, `clarifying_notes`)
+- `GET /api/admin/tickets/{id}/messages`, `POST /api/admin/tickets/{id}/messages`
 - `DELETE /api/admin/tickets/{id}`
 - `POST /api/admin/apps`
 - `PATCH /api/admin/apps/{slug}`
@@ -150,7 +151,7 @@ Deliberately **session-cookie only** (no bearer-token path):
 
 Public (no auth required):
 
-- `POST /api/tickets`, `GET /api/tickets/{lookup_token}`, `GET /api/apps`
+- `POST /api/tickets`, `GET /api/tickets/{lookup_token}`, `GET /api/tickets/{lookup_token}/messages`, `POST /api/tickets/{lookup_token}/messages`, `GET /api/apps`
 
 ### Behind a reverse proxy / CDN
 
@@ -161,10 +162,10 @@ If you put Cloudflare (or any reverse proxy) in front, the rate limiter needs to
 - Admin password hashed with pbkdf2-hmac (sha256, 100k iterations) + per-account salt
 - Sessions stored in the database with 7-day expiry, HTTP-only / Secure / SameSite=Lax cookies
 - Public status URLs use 256-bit random tokens, not sequential IDs
-- Rate limiting: 2/min ticket creation, 30/min status lookup, 10/min admin login (per real client IP)
+- Rate limiting: 2/min ticket creation, 30/min status lookup, 10/min public message posting, 10/min admin login (per real client IP)
 - Security headers middleware: HSTS, CSP, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy, Permissions-Policy
 - RFC 9116 `/.well-known/security.txt` endpoint for vulnerability disclosure
-- API docs (`/docs`, `/redoc`, `/openapi.json`) disabled in production
+- API docs (`/docs`, `/redoc`, `/openapi.json`) disabled in all environments
 - `Cache-Control: no-store` on all non-static responses
 
 ## Caveats / non-goals
