@@ -166,7 +166,7 @@ Each integrating app displays a small, unobtrusive link or icon (e.g. a speech b
 - Admin password hashed with pbkdf2_hmac (sha256, 100k iterations) + random salt
 - Sessions stored in DB with expiry; not held in memory
 - Public ticket status URLs use random tokens, not guessable sequential IDs
-- Rate limiting (slowapi, in-memory): ticket creation 2/min/IP, ticket lookup 30/min/IP, admin login 10/min/IP. IP keyed on `CF-Connecting-IP` so users behind the Cloudflare proxy aren't grouped into one bucket.
+- Rate limiting (slowapi, in-memory): ticket creation 2/min/IP, ticket lookup 30/min/IP, public message posting 10/min/IP, admin login 10/min/IP. IP keyed on `CF-Connecting-IP` so users behind the Cloudflare proxy aren't grouped into one bucket.
 - Session cookie: httponly, secure, samesite=lax
 - Pydantic validation on all inputs; SQLAlchemy ORM (no SQL injection risk)
 - Security headers middleware on all responses: HSTS, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy, Permissions-Policy, Content-Security-Policy
