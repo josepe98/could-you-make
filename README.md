@@ -77,7 +77,7 @@ uvicorn backend.main:app --reload --port 8001
 
 The first time the backend starts it seeds the admin password from `ADMIN_PASSWORD` and runs schema migrations. Change the password from the dashboard immediately after first login — `ADMIN_PASSWORD` is only the bootstrap value.
 
-Frontend (Vite dev server with HMR, proxies `/api` to port 8001):
+Frontend (Vite dev server with HMR; `/api` is proxied to the staging instance per `frontend/vite.config.js`, so point the `target` at `http://localhost:8001` to use a local backend):
 
 ```sh
 cd frontend
