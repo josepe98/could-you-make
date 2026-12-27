@@ -52,12 +52,11 @@ First-run seed: if the `apps` table is empty on boot, it's populated from the ha
 
 ## Local development
 
-Backend:
+Backend (run from the repo root, the same way the Dockerfile starts the app):
 
 ```sh
-cd backend
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 
 # Required env vars:
 export DATABASE_URL="postgresql://user:pass@localhost/cym"
