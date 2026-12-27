@@ -172,6 +172,7 @@ Each integrating app displays a small, unobtrusive link or icon (e.g. a speech b
 - Security headers middleware on all responses: HSTS, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy, Permissions-Policy, Content-Security-Policy
 - Cache-Control: no-store on all non-static-asset responses
 - API docs endpoints disabled (no /api/docs, /redoc, /openapi.json)
+- RFC 9116 `/.well-known/security.txt` published for vulnerability disclosure
 
 ---
 
